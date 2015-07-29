@@ -4261,6 +4261,9 @@ int CMPTransaction::interpretPacket()
         case MSC_TYPE_SEND_TO_OWNERS:
             return logicMath_SendToOwners();
 
+        case MSC_TYPE_SEND_ALL:
+            return logicMath_SendAll();
+
         case MSC_TYPE_TRADE_OFFER:
             return logicMath_TradeOffer();
 
