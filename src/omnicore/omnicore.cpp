@@ -3200,7 +3200,7 @@ bool CMPTxList::getSendAllDetails(const uint256& txid, int subSend, uint32_t *pr
     Status status = pdb->Get(readoptions, txid.ToString()+"-"+to_string(subSend), &strValue);
     if (status.ok()) {
         boost::split(vstr, strValue, boost::is_any_of(":"), token_compress_on);
-        if (5 == vstr.size()) {
+        if (2 == vstr.size()) {
             *propertyId = atoi(vstr[0]);
             *amount = boost::lexical_cast<boost::int64_t>(vstr[1]);;
             return true;
