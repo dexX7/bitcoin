@@ -94,6 +94,34 @@ Change log
 
 The following list includes relevant pull requests merged into this release:
 ```
+- #226 Upgrade consensus hashing to cover more of the state
+- #316 Support providing height for omni_decodetransaction
+- #317 Expose feature activation fields when decoding transaction
+- #318 Expose Omni Core client version as integer
+- #321 Add consensus hash for block 390000
+- #324 Fix and update seed blocks up to block 390000
+- #325 Add capability to generate seed blocks over RPC
+- #326 Grow balances to fit on overview tab
+- #327 Switch to Bitcoin tab in Send page when handling Bitcoin URIs
+- #328 Update and add unit tests for new consensus hashes
+- #332 Remove seed blocks for structurally invalid transactions + reformat
+- #333 Improve fee warning threshold in GUI
+- #334 Update documentation for getseedblocks, getcurrentconsensushash, setautocommit
+- #335 Disable logging on Windows to speed up CI RPC tests
+- #336 Change the default maximum OP_RETURN size to 80 bytes
+- #341 Add omni_getmetadexhash() RPC call to hash state of MetaDEx
+- #343 Remove pre-OP_RETURN legacy code
+- #344 Fix missing client notification for new activations
+- #349 Add positioninblock attribute to RPC output for transactions
+- #358 Add payload creation to the RPC interface
+- #361 Unlock trading of all pairs on the MetaDEx
+- #364 Fix Travis builds without cache
+- #365 Fix syntax error in walletdb key parser
+- #367 Bump version to Omni Core 0.0.11-dev
+- #368 Fix too-aggressive database clean in reorg event
+- #371 Add consensus checkpoints for blocks 400,000 & 410,000
+- #372 Add seed blocks for 390,000 to 410,000
+- #375 Temporarily disable the trading UI
 - #TODO TODO
 ```
 
