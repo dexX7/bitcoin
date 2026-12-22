@@ -54,6 +54,7 @@
 #include <txmempool.h>
 #include <uint256.h>
 #include <util/strencodings.h>
+#include <validationinterface.h>
 #include <wallet/rpc/util.h>
 #ifdef ENABLE_WALLET
 #include <wallet/wallet.h>
@@ -110,8 +111,8 @@ void PopulateFailure(int error)
  */
 void EnsureNotProcessingBlock()
 {
-    while (IsProcessingBlock())
-        std::this_thread::yield();
+    AssertLockNotHeld(cs_tally);
+    SyncWithValidationInterfaceQueue();
 }
 
 void PropertyToJSON(const CMPSPInfo::Entry& sProperty, UniValue& property_obj)
@@ -2553,6 +2554,8 @@ static UniValue omni_getactivations(const JSONRPCRequest& request)
            + HelpExampleRpc("omni_getactivations", "")
        }
     }.Check(request);
+
+    EnsureNotProcessingBlock();
 
     UniValue response(UniValue::VOBJ);
 
